@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrivateHollywood</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#fa6831;--bg:#1a1b1f;--card:#222328;--line:#33353c;--text:#f2f2f2;--muted:#9a9ca5;--top:#141518}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font-family:Montserrat,Segoe UI,Arial,sans-serif;font-weight:500}
+.top{background:var(--top);border-bottom:1px solid var(--line)}
+.wrap{max-width:1480px;margin:0 auto;padding:0 20px}
+.row{display:flex;align-items:center;gap:16px;height:60px}
+.logo{font-weight:800;font-size:26px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo i{width:22px;height:26px;background:var(--accent);clip-path:polygon(0 0,100% 20%,100% 100%,0 80%)}
+nav{display:flex;gap:26px;font-size:14px;font-weight:700;flex:1;overflow-x:auto}
+nav a{white-space:nowrap;cursor:pointer;padding:4px 0;border-bottom:2px solid transparent}
+nav a.on{border-color:var(--accent)}
+input[type=search],.fld{background:var(--bg);border:1px solid var(--line);border-radius:20px;color:var(--text);padding:9px 16px;width:240px;font:inherit;font-size:14px}
+.fld{border-radius:4px;width:100%}
+input:focus,select:focus,.btn:focus-visible,button:focus-visible{outline:2px solid var(--accent)}
+.btn{background:transparent;color:var(--text);border:1px solid var(--text);border-radius:3px;padding:8px 16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.btn.fill{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.red{border-color:#ff5a5a;color:#ff5a5a}
+.btn.big{background:var(--accent);border-color:var(--accent);padding:16px 30px;font-size:16px;color:#fff}
+.hero{background:linear-gradient(100deg,color-mix(in srgb,var(--accent) 28%,var(--bg)) 0%,var(--card) 55%,var(--bg) 100%);border-radius:0 0 6px 6px;min-height:300px;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:40px 50px;flex-wrap:wrap}
+.hero h1{font-size:34px;font-weight:800;max-width:560px;line-height:1.2}
+.hero p{color:var(--muted);margin:14px 0 26px;max-width:480px;line-height:1.5}
+.hero .stat{font-size:64px;font-weight:800;color:var(--accent);line-height:1}
+.hero .stat small{display:block;font-size:14px;color:var(--muted);font-weight:500;margin-top:6px}
+h2{font-size:24px;margin:44px 0 18px}
+.sechead{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.fbar{display:none;align-items:center;gap:14px;margin-top:30px;flex-wrap:wrap}
+.fbar h2{margin:0;flex:1}
+.dot{width:16px;height:16px;border-radius:50%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;padding-bottom:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.fcard{border-top:4px solid var(--fc)}
+.media{aspect-ratio:4/3;background:#000;position:relative;cursor:pointer}
+.media img,.media video{width:100%;height:100%;object-fit:cover;display:block}
+.ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:56px}
+.tag{position:absolute;top:10px;left:10px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:4px 8px;border-radius:3px}
+.fbadge{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.7);color:#fff;font-size:12px;font-weight:700;padding:4px 8px;border-radius:3px}
+.meta{padding:12px 10px 12px 14px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.meta b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.meta span{font-size:12px;color:var(--muted)}
+.ic{background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer;padding:4px 6px}
+.ic:hover{color:var(--accent)}
+.ic.red:hover{color:#ff5a5a}
+.empty{grid-column:1/-1;text-align:center;border:2px dashed var(--line);border-radius:6px;padding:60px 20px;color:var(--muted)}
+.drop{position:fixed;inset:0;background:color-mix(in srgb,var(--accent) 20%,transparent);border:4px dashed var(--accent);display:none;align-items:center;justify-content:center;font-size:28px;font-weight:800;z-index:50;pointer-events:none}
+.drop.show{display:flex}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:60;padding:30px}
+.lb.show{display:flex}
+.lb img,.lb video{max-width:100%;max-height:100%;border-radius:4px}
+.lb .x{position:absolute;top:16px;right:24px;font-size:36px;color:#fff;cursor:pointer;background:none;border:0}
+.md{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:80;padding:20px}
+.md.show{display:flex}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px;width:100%;max-width:470px;max-height:90vh;overflow:auto}
+.panel h3{font-size:20px;margin-bottom:18px}
+.panel label{display:block;font-size:13px;color:var(--muted);margin:16px 0 6px}
+.panel label.chk{display:flex;gap:8px;align-items:center;color:var(--text);cursor:pointer}
+.hint{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.4}
+.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:24px}
+.prev{aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden;margin-bottom:10px}
+.prev img,.prev video{width:100%;height:100%;object-fit:cover;display:block}
+.sw{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sw button{width:34px;height:34px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+.sw button.on{border-color:var(--text)}
+.sw input[type=color]{width:44px;height:34px;border:0;background:none;padding:0;cursor:pointer}
+.bgs button{width:auto;height:auto;border-radius:4px;border:2px solid var(--line);padding:8px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.bgs button.on{border-color:var(--accent)}
+.trk{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:4px 0;border-bottom:1px solid var(--line)}
+.trk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player{position:fixed;right:20px;bottom:20px;z-index:55;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:8px 14px;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.player[hidden]{display:none}
+.player button{background:var(--accent);color:#fff;border:0;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:14px}
+.player span{font-size:12px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player input{width:80px;accent-color:var(--accent)}
+@media(max-width:700px){nav{display:none}input[type=search]{width:100%}.hero{padding:28px}.hero h1{font-size:26px}.player span{display:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap row">
+    <div class="logo"><i></i><span id="logoName">PrivateHollywood</span></div>
+    <nav>
+      <a class="on" data-f="all">All</a>
+      <a data-f="image">Photos</a>
+      <a data-f="video">Videos</a>
+    </nav>
+    <input type="search" id="q" placeholder="Search">
+    <button class="btn" id="theme">🎨 Theme</button>
+    <button class="btn" id="add">+ Add</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero" id="hero">
+    <div>
+      <h1>Your photos and videos in one place</h1>
+      <p>Drag files onto this page or click “Add files”. Everything is stored in this browser.</p>
+      <button class="btn big" id="add2">Add files</button>
+    </div>
+    <div class="stat"><span id="count">0</span><small>files in your library</small></div>
+  </section>
+
+  <div class="fbar" id="fbar">
+    <button class="btn" id="back">← Back</button>
+    <span class="dot" id="fdot"></span>
+    <h2 id="fname"></h2>
+    <button class="btn" id="fedit">✎ Edit catalog</button>
+  </div>
+
+  <section id="cats">
+    <div class="sechead"><h2>Catalogs</h2><button class="btn" id="newcat">+ New catalog</button></div>
+    <div class="grid" id="cgrid"></div>
+  </section>
+
+  <h2 id="title">All files</h2>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="player" id="player" hidden>
+  <button id="pp" aria-label="Play or pause">▶</button>
+  <button id="pn" aria-label="Next track">⏭</button>
+  <span id="pt"></span>
+  <input type="range" id="pv" min="0" max="1" step="0.05" aria-label="Volume">
+</div>
+
+<input type="file" id="file" accept="image/*,video/*" multiple hidden>
+<div class="drop" id="drop">Drop files here</div>
+<div class="lb" id="lb"><button class="x" id="lbx" aria-label="Close">×</button><div id="lbc"></div></div>
+<div class="md" id="md"><div class="panel" id="panel"></div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// ---------- Browser database (IndexedDB) ----------
+let db;
+const p = r => new Promise((ok, err) => { r.onsuccess = () => ok(r.result); r.onerror = () => err(r.error); });
+const tx = (s, m) => db.transaction(s, m).objectStore(s);
+const req = indexedDB.open("galeria", 3);
+req.onupgradeneeded = e => {
+  const d = e.target.result;
+  if(!d.objectStoreNames.contains("files")) d.createObjectStore("files", {keyPath:"id", autoIncrement:true});
+  if(!d.objectStoreNames.contains("kv")) d.createObjectStore("kv");
+  if(!d.objectStoreNames.contains("folders")) d.createObjectStore("folders", {keyPath:"id", autoIncrement:true});
+  if(!d.objectStoreNames.contains("music")) d.createObjectStore("music", {keyPath:"id", autoIncrement:true});
+};
+req.onsuccess = async e => {
+  db = e.target.result;
+  if(navigator.storage && navigator.storage.persist) navigator.storage.persist();
+  settings = {...settings, ...((await p(tx("kv", "readonly").get("settings"))) || {})};
+  if(settings.name === "Moja Galeria") settings.name = "PrivateHollywood";
+  applyTheme(settings);
+  audio.volume = $("pv").value = settings.volume;
+  await load(); await loadTracks(); tryAuto();
+};
+req.onerror = () => alert("Can't open the browser storage. Try Chrome or Firefox (not in private mode).");
+
+let items = [], folders = [], filter = "all", query = "", view = null;
+let settings = {accent:"#fa6831", bg:"graphite", name:"PrivateHollywood", auto:false, volume:0.5};
+const urls = [];
+const mk = blob => { const u = URL.createObjectURL(blob); urls.push(u); return u; };
+const label = i => i.title || i.name.replace(/\.[^.]+$/, "");
+const saveSettings = () => p(tx("kv", "readwrite").put(settings, "settings"));
+
+// ---------- Theme ----------
+const BGS = {
+  graphite:{label:"Graphite", bg:"#1a1b1f", card:"#222328", line:"#33353c", text:"#f2f2f2", muted:"#9a9ca5", top:"#141518"},
+  black:   {label:"Black",    bg:"#000000", card:"#111114", line:"#26262b", text:"#f2f2f2", muted:"#8e909a", top:"#000000"},
+  navy:    {label:"Navy",     bg:"#0f1729", card:"#17213a", line:"#2a3858", text:"#eef2ff", muted:"#93a0c0", top:"#0a1020"},
+  light:   {label:"Light",    bg:"#f2f3f6", card:"#ffffff", line:"#d9dbe2", text:"#1b1c20", muted:"#62666f", top:"#ffffff"}
+};
+const COLORS = {Orange:"#fa6831",Purple:"#8b5cf6",Green:"#22c55e",Blue:"#3b82f6",Red:"#ef4444",Pink:"#ec4899",Yellow:"#eab308"};
+function applyTheme(s){
+  const r = document.documentElement.style;
+  r.setProperty("--accent", s.accent);
+  Object.entries(BGS[s.bg] || BGS.graphite).forEach(([k,v]) => k !== "label" && r.setProperty("--"+k, v));
+  $("logoName").textContent = s.name; document.title = s.name;
+}
+const swHTML = id => '<div class="sw" id="'+id+'">' + Object.entries(COLORS).map(([n,c]) => '<button data-c="'+c+'" title="'+n+'" aria-label="'+n+'" style="background:'+c+'"></button>').join("") + '<input type="color" title="Custom color"></div>';
+function swBind(id, get, set){
+  const box = $(id), inp = box.querySelector("input");
+  const mark = () => { box.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.c.toLowerCase() === get().toLowerCase())); inp.value = get(); };
+  box.querySelectorAll("button").forEach(b => b.onclick = () => { set(b.dataset.c); mark(); });
+  inp.oninput = e => { set(e.target.value); mark(); };
+  mark();
+}
+
+// ---------- Loading & rendering ----------
+async function load(){
+  [items, folders] = await Promise.all([p(tx("files", "readonly").getAll()), p(tx("folders", "readonly").getAll())]);
+  items.reverse(); render();
+}
+const mediaHTML = (thumb, url, isVid) => thumb ? '<img src="'+thumb+'" alt="">' : isVid ? '<video src="'+url+'#t=0.1" preload="metadata" muted></video>' : '<img src="'+url+'" alt="">';
+const names = {all:"All files", image:"Photos", video:"Videos"};
+
+function render(){
+  urls.splice(0).forEach(URL.revokeObjectURL);
+  $("count").textContent = items.length;
+  const folder = view !== null ? folders.find(f => f.id === view) : null;
+  if(view !== null && !folder){ view = null; return render(); }
+  $("hero").style.display = $("cats").style.display = folder ? "none" : "";
+  $("fbar").style.display = folder ? "flex" : "none";
+  $("title").textContent = names[filter];
+  if(folder){ $("fname").textContent = folder.name; $("fdot").style.background = folder.color; }
+
+  // catalogs
+  const cg = $("cgrid"); cg.innerHTML = "";
+  const fl = folders.filter(f => f.name.toLowerCase().includes(query));
+  if(!fl.length) cg.innerHTML = '<div class="empty">' + (query ? "No catalogs match your search." : "No catalogs yet. Create one to organize your files.") + '</div>';
+  fl.forEach(f => {
+    const inside = items.filter(i => i.folder === f.id);
+    const pick = inside.find(i => i.thumb) || inside.find(i => i.type.startsWith("image")) || inside[0];
+    let media;
+    if(f.cover) media = '<img src="'+mk(f.cover)+'" alt="">';
+    else if(pick) media = mediaHTML(pick.thumb ? mk(pick.thumb) : null, mk(pick.blob), pick.type.startsWith("video"));
+    else media = '<div class="ph" style="background:color-mix(in srgb,'+f.color+' 40%,var(--card))">📁</div>';
+    const card = document.createElement("div"); card.className = "card fcard"; card.style.setProperty("--fc", f.color);
+    card.innerHTML = '<div class="media">' + media + '<span class="tag" style="background:'+f.color+'">Catalog</span><span class="fbadge">' + inside.length + (inside.length === 1 ? " file" : " files") + '</span></div>' +
+      '<div class="meta"><b></b><button class="ic" title="Edit catalog" aria-label="Edit catalog">✎</button></div>';
+    card.querySelector("b").textContent = f.name;
+    card.querySelector(".media").onclick = () => { view = f.id; query = ""; $("q").value = ""; render(); scrollTo(0, 0); };
+    card.querySelector(".ic").onclick = () => folderModal(f);
+    cg.appendChild(card);
+  });
+
+  // files
+  const scope = folder ? items.filter(i => i.folder === folder.id) : query ? items : items.filter(i => !i.folder);
+  const list = scope.filter(i => (filter === "all" || i.type.startsWith(filter)) && label(i).toLowerCase().includes(query));
+  const grid = $("grid"); grid.innerHTML = "";
+  if(!list.length){
+    grid.innerHTML = '<div class="empty">' + (query || filter !== "all" ? "Nothing matches your search or filter."
+      : folder ? "This catalog is empty. Click “Add” to upload files here."
+      : items.length ? "Files that aren't in a catalog appear here." : "No files yet. Click “Add” to upload your first photos and videos.") + '</div>';
+    return;
+  }
+  list.forEach(i => {
+    const url = mk(i.blob), isVid = i.type.startsWith("video"), thumb = i.thumb ? mk(i.thumb) : null;
+    const card = document.createElement("div"); card.className = "card";
+    card.innerHTML = '<div class="media">' + mediaHTML(thumb, url, isVid) +
+      '<span class="tag">' + (isVid ? "Video" : "Photo") + '</span></div>' +
+      '<div class="meta"><div style="min-width:0"><b></b><span>' + new Date(i.date).toLocaleDateString("en-US") + ' · ' + (i.blob.size/1048576).toFixed(1) + ' MB</span></div>' +
+      '<div style="white-space:nowrap"><button class="ic edit" title="Edit title, thumbnail and catalog" aria-label="Edit">✎</button>' +
+      '<button class="ic red del" title="Delete" aria-label="Delete">🗑</button></div></div>';
+    card.querySelector("b").textContent = label(i);
+    card.querySelector(".media").onclick = () => openLb(url, isVid, thumb);
+    card.querySelector(".edit").onclick = () => editItem(i);
+    card.querySelector(".del").onclick = async () => {
+      if(!confirm("Delete “" + label(i) + "”?")) return;
+      await p(tx("files", "readwrite").delete(i.id)); load();
+    };
+    grid.appendChild(card);
+  });
+}
+
+// ---------- Modal ----------
+let themeUndo = null, modalUrls = [];
+function openModal(html){ $("panel").innerHTML = html; $("md").classList.add("show"); }
+function closeModal(){ $("md").classList.remove("show"); $("panel").innerHTML = ""; modalUrls.splice(0).forEach(URL.revokeObjectURL); }
+function cancelModal(){ if(themeUndo) themeUndo(); closeModal(); }
+$("md").onclick = e => { if(e.target === $("md")) cancelModal(); };
+const blobUrl = b => { const u = URL.createObjectURL(b); modalUrls.push(u); return u; };
+
+// ---------- Edit file: title, thumbnail, catalog ----------
+function editItem(i){
+  const isVid = i.type.startsWith("video"), main = blobUrl(i.blob);
+  let newThumb = i.thumb || null;
+  openModal('<h3>Edit ' + (isVid ? "video" : "photo") + '</h3>' +
+    '<label for="et">Title</label><input class="fld" id="et" maxlength="120">' +
+    '<label for="ecat">Catalog</label><select class="fld" id="ecat"><option value="">None (main page)</option></select>' +
+    '<label>Thumbnail (image shown before opening)</label><div class="prev" id="ep"></div>' +
+    '<button class="btn" id="ec">Choose custom image</button> <button class="btn" id="er">Restore default</button>' +
+    '<input type="file" id="ef" accept="image/*" hidden>' +
+    '<div class="acts"><button class="btn" id="cn">Cancel</button><button class="btn fill" id="sv">Save</button></div>');
+  $("et").value = label(i);
+  folders.forEach(f => { const o = document.createElement("option"); o.value = f.id; o.textContent = f.name; $("ecat").appendChild(o); });
+  $("ecat").value = i.folder || "";
+  const prev = () => {
+    $("ep").innerHTML = newThumb ? '<img src="'+blobUrl(newThumb)+'" alt="">' : isVid ? '<video src="'+main+'#t=0.1" preload="metadata" muted></video>' : '<img src="'+main+'" alt="">';
+    $("er").style.display = newThumb ? "" : "none";
+  };
+  prev();
+  $("ec").onclick = () => $("ef").click();
+  $("ef").onchange = e => { if(e.target.files[0]){ newThumb = e.target.files[0]; prev(); } };
+  $("er").onclick = () => { newThumb = null; prev(); };
+  $("cn").onclick = closeModal;
+  $("sv").onclick = async () => {
+    const rec = await p(tx("files", "readonly").get(i.id));
+    rec.title = $("et").value.trim().slice(0, 120);
+    rec.thumb = newThumb;
+    rec.folder = $("ecat").value ? Number($("ecat").value) : null;
+    await p(tx("files", "readwrite").put(rec));
+    closeModal(); load();
+  };
+}
+
+// ---------- Catalogs: create / edit ----------
+function folderModal(f){
+  const isNew = !f, d = {name:f ? f.name : "", color:f ? f.color : settings.accent, cover:f ? f.cover : null};
+  openModal('<h3>' + (isNew ? "New catalog" : "Edit catalog") + '</h3>' +
+    '<label for="fn">Name</label><input class="fld" id="fn" maxlength="60" placeholder="e.g. Summer 2026">' +
+    '<label>Color</label>' + swHTML("fsw") +
+    '<label>Cover image</label><div class="prev" id="fp"></div>' +
+    '<button class="btn" id="fc">Choose cover image</button> <button class="btn" id="fr">Remove cover</button>' +
+    '<input type="file" id="ff" accept="image/*" hidden>' +
+    '<div class="acts">' + (isNew ? "" : '<button class="btn red" id="fd" style="margin-right:auto">Delete</button>') +
+    '<button class="btn" id="cn">Cancel</button><button class="btn fill" id="sv">' + (isNew ? "Create" : "Save") + '</button></div>');
+  $("fn").value = d.name;
+  const prev = () => {
+    $("fp").innerHTML = d.cover ? '<img src="'+blobUrl(d.cover)+'" alt="">' : '<div class="ph" style="background:color-mix(in srgb,'+d.color+' 40%,var(--card))">📁</div>';
+    $("fr").style.display = d.cover ? "" : "none";
+  };
+  swBind("fsw", () => d.color, c => { d.color = c; prev(); });
+  prev();
+  $("fc").onclick = () => $("ff").click();
+  $("ff").onchange = e => { if(e.target.files[0]){ d.cover = e.target.files[0]; prev(); } };
+  $("fr").onclick = () => { d.cover = null; prev(); };
+  $("cn").onclick = closeModal;
+  $("sv").onclick = async () => {
+    const name = $("fn").value.trim();
+    if(!name){ alert("Please enter a name for the catalog."); return; }
+    if(isNew) await p(tx("folders", "readwrite").add({name, color:d.color, cover:d.cover, date:Date.now()}));
+    else await p(tx("folders", "readwrite").put({...f, name, color:d.color, cover:d.cover}));
+    closeModal(); load();
+  };
+  if(!isNew) $("fd").onclick = async () => {
+    if(!confirm("Delete the catalog “" + f.name + "”? Its files are kept and moved to the main page.")) return;
+    for(const it of items.filter(x => x.folder === f.id)){
+      const rec = await p(tx("files", "readonly").get(it.id)); rec.folder = null; await p(tx("files", "readwrite").put(rec));
+    }
+    await p(tx("folders", "readwrite").delete(f.id));
+    if(view === f.id) view = null;
+    closeModal(); load();
+  };
+}
+$("newcat").onclick = () => folderModal(null);
+$("fedit").onclick = () => folderModal(folders.find(f => f.id === view));
+$("back").onclick = () => { view = null; render(); };
+
+// ---------- Music ----------
+const audio = new Audio();
+let tracks = [], ti = 0, audioUrl = null, resumeAfterVideo = false;
+function loadTrack(){
+  if(audioUrl) URL.revokeObjectURL(audioUrl);
+  audioUrl = tracks[ti] ? URL.createObjectURL(tracks[ti].blob) : null;
+  if(audioUrl) audio.src = audioUrl;
+}
+function syncPlayer(){
+  $("player").hidden = !tracks.length;
+  $("pp").textContent = audio.paused ? "▶" : "⏸";
+  $("pt").textContent = tracks[ti] ? tracks[ti].name : "";
+  $("pn").style.display = tracks.length > 1 ? "" : "none";
+}
+async function loadTracks(){
+  const curId = tracks[ti] && tracks[ti].id;
+  tracks = await p(tx("music", "readonly").getAll());
+  const idx = tracks.findIndex(t => t.id === curId);
+  if(!tracks.length){ audio.pause(); audio.removeAttribute("src"); ti = 0; }
+  else if(idx >= 0) ti = idx;
+  else { ti = 0; loadTrack(); }
+  syncPlayer();
+}
+function tryAuto(){
+  if(!settings.auto || !tracks.length) return;
+  audio.play().catch(() => {
+    const go = e => { if(e.target.closest && e.target.closest("#player")) return; if(settings.auto && audio.paused) audio.play().catch(() => {}); };
+    addEventListener("pointerdown", go, {once:true}); addEventListener("keydown", go, {once:true});
+  });
+}
+audio.onplay = audio.onpause = syncPlayer;
+audio.onended = () => { if(tracks.length){ ti = (ti + 1) % tracks.length; loadTrack(); syncPlayer(); audio.play().catch(() => {}); } };
+$("pp").onclick = () => { if(!audio.src) loadTrack(); audio.paused ? audio.play().catch(() => {}) : audio.pause(); };
+$("pn").onclick = () => { ti = (ti + 1) % tracks.length; loadTrack(); syncPlayer(); audio.play().catch(() => {}); };
+$("pv").oninput = e => { audio.volume = settings.volume = +e.target.value; };
+$("pv").onchange = saveSettings;
+
+// ---------- Theme editor (colors, background, name, music) ----------
+$("theme").onclick = () => {
+  const saved = {...settings}, draft = {...settings};
+  themeUndo = () => { applyTheme(saved); themeUndo = null; };
+  openModal('<h3>Theme</h3>' +
+    '<label for="tn">Site name</label><input class="fld" id="tn" maxlength="40">' +
+    '<label>Accent color (buttons, highlights, logo)</label>' + swHTML("sw") +
+    '<label>Background</label><div class="sw bgs" id="bgs">' + Object.entries(BGS).map(([k,v]) => '<button data-b="'+k+'" style="background:'+v.bg+';color:'+v.text+'">'+v.label+'</button>').join("") + '</div>' +
+    '<label>Background music</label><div id="tl"></div>' +
+    '<div style="margin-top:10px"><button class="btn" id="ma">+ Add music</button></div><input type="file" id="mf" accept="audio/*" multiple hidden>' +
+    '<label class="chk"><input type="checkbox" id="mauto"> Start music automatically</label>' +
+    '<div class="hint">Added tracks are saved right away and play in a loop. Browsers only allow sound after you click on the page, so autoplay begins with your first click. Use the player in the bottom-right corner to pause or change the volume. Music pauses while a video is playing.</div>' +
+    '<div class="acts"><button class="btn" id="cn">Cancel</button><button class="btn fill" id="sv">Save</button></div>');
+  $("tn").value = draft.name; $("mauto").checked = !!draft.auto;
+  swBind("sw", () => draft.accent, c => { draft.accent = c; applyTheme(draft); });
+  const markBg = () => { document.querySelectorAll("#bgs button").forEach(b => b.classList.toggle("on", b.dataset.b === draft.bg)); applyTheme(draft); };
+  markBg();
+  document.querySelectorAll("#bgs button").forEach(b => b.onclick = () => { draft.bg = b.dataset.b; markBg(); });
+  $("tn").oninput = e => { draft.name = e.target.value || saved.name; applyTheme(draft); };
+  $("mauto").onchange = e => { draft.auto = e.target.checked; };
+  const trackList = () => {
+    const el = $("tl"); if(!el) return;
+    el.innerHTML = tracks.length ? "" : '<div class="hint">No music added yet.</div>';
+    tracks.forEach(t => {
+      const r = document.createElement("div"); r.className = "trk";
+      r.innerHTML = '<span></span><button class="ic red" title="Remove" aria-label="Remove">✕</button>';
+      r.firstChild.textContent = t.name;
+      r.lastChild.onclick = async () => { await p(tx("music", "readwrite").delete(t.id)); await loadTracks(); trackList(); };
+      el.appendChild(r);
+    });
+  };
+  trackList();
+  $("ma").onclick = () => $("mf").click();
+  $("mf").onchange = async e => {
+    for(const f of e.target.files) await p(tx("music", "readwrite").add({name:f.name.replace(/\.[^.]+$/, ""), blob:f}));
+    await loadTracks(); trackList();
+  };
+  $("cn").onclick = cancelModal;
+  $("sv").onclick = async () => { settings = {...draft}; themeUndo = null; await saveSettings(); closeModal(); };
+};
+
+// ---------- Adding files ----------
+async function addFiles(files){
+  const ok = [...files].filter(f => f.type.startsWith("image/") || f.type.startsWith("video/"));
+  if(!ok.length){ alert("Please add photos or videos (e.g. JPG, PNG, MP4)."); return; }
+  try {
+    for(const f of ok) await p(tx("files", "readwrite").add({name:f.name, title:"", type:f.type, date:Date.now(), blob:f, thumb:null, folder:view}));
+  } catch { alert("Couldn't save the file. The browser storage is probably full."); }
+  load();
+}
+$("add").onclick = $("add2").onclick = () => $("file").click();
+$("file").onchange = e => { addFiles(e.target.files); e.target.value = ""; };
+
+let depth = 0;
+addEventListener("dragenter", e => { e.preventDefault(); depth++; $("drop").classList.add("show"); });
+addEventListener("dragleave", () => { if(--depth <= 0){ depth = 0; $("drop").classList.remove("show"); } });
+addEventListener("dragover", e => e.preventDefault());
+addEventListener("drop", e => { e.preventDefault(); depth = 0; $("drop").classList.remove("show"); if(e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
+
+// ---------- Viewer ----------
+function openLb(url, isVid, poster){
+  if(isVid){ resumeAfterVideo = !audio.paused; audio.pause(); }
+  $("lbc").innerHTML = isVid ? '<video src="'+url+'" controls autoplay'+(poster ? ' poster="'+poster+'"' : '')+'></video>' : '<img src="'+url+'" alt="">';
+  $("lb").classList.add("show");
+}
+function closeLb(){
+  if(!$("lb").classList.contains("show")) return;
+  $("lb").classList.remove("show"); $("lbc").innerHTML = "";
+  if(resumeAfterVideo){ resumeAfterVideo = false; audio.play().catch(() => {}); }
+}
+$("lbx").onclick = closeLb;
+$("lb").onclick = e => { if(e.target === $("lb")) closeLb(); };
+addEventListener("keydown", e => { if(e.key === "Escape"){ closeLb(); cancelModal(); } });
+
+// ---------- Filters & search ----------
+document.querySelectorAll("nav a").forEach(a => a.onclick = () => {
+  document.querySelectorAll("nav a").forEach(x => x.classList.remove("on"));
+  a.classList.add("on"); filter = a.dataset.f; render();
+});
+$("q").oninput = e => { query = e.target.value.toLowerCase(); render(); };
+</script>
+</body>
+</html>
